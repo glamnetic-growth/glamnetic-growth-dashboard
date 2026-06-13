@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///Users/estherhwang/Downloads/glamnetic_dashboard.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glamnetic · DTC Performance Dashboard</title>
+<link href="./Glamnetic · DTC Performance Dashboard_files/css2" rel="stylesheet">
+<script src="./Glamnetic · DTC Performance Dashboard_files/chart.umd.js"></script>
+<style>
+/* ============================================================
+   GLAMNETIC DTC DASHBOARD — glamnetic_dashboard.html
+   Built for GitHub Pages hosting
+   Last updated: June 2026
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-page:    #0d0d0d;
+  --bg-card:    #161616;
+  --bg-card2:   #1e1e1e;
+  --bg-input:   #222222;
+  --border:     rgba(255,255,255,0.08);
+  --border-em:  rgba(255,255,255,0.15);
+
+  --pink:       #ECACB4;
+  --pink-dark:  #B6637B;
+  --teal:       #5DCAA5;
+  --teal-dark:  #1D9E75;
+  --purple:     #AFA9EC;
+  --purple-dark:#7F77DD;
+  --amber:      #EF9F27;
+  --red:        #E24B4A;
+  --blue:       #85B7EB;
+
+  --text-primary:   #F0EAE8;
+  --text-secondary: #A9A4A0;
+  --text-muted:     #666260;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body:    "Poppins", "Montserrat", Arial, sans-serif;
+  --font-mono:    "JetBrains Mono", "Courier New", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 0.5px solid var(--border);
+  background: #111;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-brand { display: flex; align-items: center; gap: 12px; }
+.header-logo {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--pink-dark), var(--purple-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 16px; font-weight: 600; color: #fff;
+}
+.header-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--text-primary); }
+.header-subtitle { font-size: 11px; color: var(--text-muted); font-family: var(--font-body); margin-top: 1px; }
+.header-nav { display: flex; gap: 4px; }
+.nav-btn {
+  padding: 6px 14px; border-radius: 20px; border: 0.5px solid var(--border);
+  background: transparent; color: var(--text-secondary); font-size: 12px;
+  font-family: var(--font-body); cursor: pointer; transition: all .15s;
+}
+.nav-btn:hover { background: var(--bg-card2); color: var(--text-primary); }
+.nav-btn.active { background: var(--pink-dark); color: #fff; border-color: var(--pink-dark); }
+.header-badge {
+  font-size: 11px; padding: 5px 12px; border-radius: 20px;
+  background: var(--bg-card2); border: 0.5px solid var(--border);
+  color: var(--text-secondary); font-family: var(--font-mono);
+}
+
+/* ── LAYOUT ── */
+.page { padding: 28px 32px; max-width: 1400px; margin: 0 auto; }
+.section { margin-bottom: 32px; }
+.section-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: 14px; font-family: var(--font-body);
+}
+
+/* ── ALERT BANNERS ── */
+.alert-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.alert-card {
+  border-radius: var(--radius-md); padding: 14px 16px;
+  border: 0.5px solid;
+}
+.alert-card.red   { background: rgba(226,75,74,.08); border-color: rgba(226,75,74,.3); }
+.alert-card.green { background: rgba(93,202,165,.08); border-color: rgba(93,202,165,.3); }
+.alert-card.amber { background: rgba(239,159,39,.08); border-color: rgba(239,159,39,.3); }
+.alert-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 5px;
+}
+.alert-card.red   .alert-tag { color: var(--red); }
+.alert-card.green .alert-tag { color: var(--teal); }
+.alert-card.amber .alert-tag { color: var(--amber); }
+.alert-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.alert-card p strong { color: var(--text-primary); }
+
+/* ── METRIC CARDS ── */
+.metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.metric-card {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 14px 16px;
+}
+.metric-card .m-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;
+}
+.metric-card .m-val {
+  font-family: var(--font-mono); font-size: 26px; font-weight: 500;
+  color: var(--text-primary); line-height: 1.1;
+}
+.metric-card .m-val.pink   { color: var(--pink); }
+.metric-card .m-val.teal   { color: var(--teal); }
+.metric-card .m-val.amber  { color: var(--amber); }
+.metric-card .m-val.red    { color: var(--red); }
+.metric-card .m-val.purple { color: var(--purple); }
+.metric-card .m-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  font-family: var(--font-mono); margin-top: 6px;
+}
+.badge-up   { background: rgba(93,202,165,.15); color: var(--teal); }
+.badge-down { background: rgba(226,75,74,.15);  color: var(--red); }
+.badge-warn { background: rgba(239,159,39,.15); color: var(--amber); }
+.badge-neut { background: rgba(255,255,255,.07); color: var(--text-secondary); }
+.metric-card .m-sub { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+
+/* ── CHART CARDS ── */
+.chart-card {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px 22px;
+}
+.chart-card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+.chart-card-sub   { font-size: 11px; color: var(--text-muted); margin-bottom: 14px; }
+.chart-grid-2  { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+.chart-grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.chart-wrap { position: relative; width: 100%; }
+
+/* ── LEGEND ── */
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── FLAG PILLS ── */
+.flag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.flag {
+  font-size: 10px; padding: 3px 8px; border-radius: 3px;
+  font-family: var(--font-mono); font-weight: 500;
+}
+.flag.red   { background: rgba(226,75,74,.15);  color: var(--red); }
+.flag.green { background: rgba(93,202,165,.15); color: var(--teal); }
+.flag.amber { background: rgba(239,159,39,.15); color: var(--amber); }
+.flag.purple{ background: rgba(175,169,236,.15);color: var(--purple); }
+
+/* ── TABS ── */
+.tab-row { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+.tab-btn {
+  font-size: 11px; padding: 5px 12px; border-radius: 20px;
+  border: 0.5px solid var(--border); background: transparent;
+  color: var(--text-secondary); cursor: pointer; font-family: var(--font-body);
+  transition: all .15s;
+}
+.tab-btn:hover { background: var(--bg-card2); color: var(--text-primary); }
+.tab-btn.active { background: var(--pink-dark); color: #fff; border-color: var(--pink-dark); }
+
+/* ── INTL TABLE ── */
+.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.data-table th {
+  text-align: right; padding: 8px 10px;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 10px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.data-table th:first-child { text-align: left; }
+.data-table td {
+  padding: 8px 10px; text-align: right;
+  border-bottom: 0.5px solid rgba(255,255,255,.04);
+  font-family: var(--font-mono); color: var(--text-primary); font-size: 12px;
+}
+.data-table td:first-child { text-align: left; font-family: var(--font-body); font-weight: 500; }
+.data-table tr:last-child td { border-bottom: none; color: var(--text-muted); font-size: 11px; }
+
+/* ── CHANNEL ROWS ── */
+.ch-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; border-bottom: 0.5px solid rgba(255,255,255,.04);
+}
+.ch-row:last-child { border-bottom: none; }
+.ch-name { width: 100px; flex-shrink: 0; font-size: 12px; font-weight: 500; color: var(--text-primary); }
+.ch-bar-bg { flex: 1; background: rgba(255,255,255,.06); border-radius: 2px; height: 5px; overflow: hidden; }
+.ch-bar    { height: 5px; border-radius: 2px; }
+.ch-spend  { width: 68px; text-align: right; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); flex-shrink: 0; }
+.ch-note   { width: 90px; text-align: right; font-size: 10px; flex-shrink: 0; }
+
+/* ── GAP BOXES ── */
+.gap-box {
+  background: var(--bg-card); border-left: 3px solid;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 12px 14px; margin-bottom: 8px;
+}
+.gap-box.red    { border-color: var(--red); }
+.gap-box.amber  { border-color: var(--amber); }
+.gap-box.blue   { border-color: var(--blue); }
+.gap-box.purple { border-color: var(--purple); }
+.gap-box.teal   { border-color: var(--teal); }
+.gap-title { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.gap-body  { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ── MISSING DATA CARDS ── */
+.missing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.missing-card {
+  background: var(--bg-card); border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 12px;
+}
+.missing-card .miss-label { font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+.missing-card .miss-val   { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+.missing-card .miss-sub   { font-size: 10px; color: var(--text-muted); }
+
+/* ── CHROME DIVIDER ── */
+.chrome-divider {
+  height: 1px; margin: 28px 0;
+  background: linear-gradient(90deg, transparent, #D8D8D8 20%, #A9A4A0 50%, #D8D8D8 80%, transparent);
+  opacity: .25;
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; padding: 24px 32px;
+  border-top: 0.5px solid var(--border);
+  font-size: 11px; color: var(--text-muted);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .alert-row, .chart-grid-2, .chart-grid-eq { grid-template-columns: 1fr; }
+  .header-nav { display: none; }
+  .page { padding: 20px 16px; }
+  .header { padding: 14px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo">G</div>
+    <div>
+      <div class="header-title">Glamnetic DTC Performance Dashboard</div>
+      <div class="header-subtitle">Trailing 15 Months · Mar 2025 – Jun 2026 · US + UK + Canada</div>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <button class="nav-btn active" onclick="scrollTo(0,0)">Overview</button>
+    <button class="nav-btn" onclick="document.getElementById(&#39;s-channels&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Channels</button>
+    <button class="nav-btn" onclick="document.getElementById(&#39;s-intl&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">International</button>
+    <button class="nav-btn" onclick="document.getElementById(&#39;s-gaps&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Diagnostics</button>
+  </nav>
+  <div class="header-badge">Last data: Jun 2026 (partial)</div>
+</header>
+
+<main class="page">
+
+<!-- ============================================================
+     SECTION 1 — ALERT BANNERS
+     ============================================================ -->
+<div class="section">
+  <div class="alert-row">
+    <div class="alert-card red">
+      <div class="alert-tag">⚠ Alert</div>
+      <p>Spend % of Net New broke <strong>100% in Mar–May 2026</strong> (peaked 110% Apr). You're spending more acquiring new customers than they spend on their first order.</p>
+    </div>
+    <div class="alert-card green">
+      <div class="alert-tag">↑ Opportunity</div>
+      <p>Canada is generating <strong>$75K–$115K/mo with near-zero paid spend</strong> and AOV of $85–$93 — the highest of any market. Paid activation is untapped.</p>
+    </div>
+    <div class="alert-card amber">
+      <div class="alert-tag">◉ Watch</div>
+      <p>AppLovin CPA rose <strong>$64 → $119</strong> (+86%) over 6 months. Classic audience saturation signal. Needs creative reset or pause.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 2 — YTD 2026 SUMMARY METRICS
+     ============================================================ -->
+<div class="section">
+  <div class="section-label">YTD 2026 — Jan through May + partial Jun</div>
+  <div class="metric-row">
+
+    <div class="metric-card">
+      <div class="m-label">Total net revenue</div>
+      <div class="m-val pink">$14.76M</div>
+      <div class="m-badge badge-neut">6 months incl. partial Jun</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="m-label">Total orders</div>
+      <div class="m-val">247,284</div>
+      <div class="m-badge badge-up">▲ +14% vs prior 6mo</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="m-label">Blended AOV</div>
+      <div class="m-val teal">$59.74</div>
+      <div class="m-sub">T15mo avg $60.60</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="m-label">TikTok Shop rev</div>
+      <div class="m-val purple">$2.13M</div>
+      <div class="m-badge badge-neut">14.4% of YTD total</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="m-label">Best Spend % Net</div>
+      <div class="m-val teal">33.7%</div>
+      <div class="m-sub">Nov 2025 — peak efficiency</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="m-label">Worst Spend % Net</div>
+      <div class="m-val red">45.5%</div>
+      <div class="m-badge badge-down">May 2026 ⚠</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="m-label">Best CAC</div>
+      <div class="m-val teal">$39.00</div>
+      <div class="m-sub">Aug 2025</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="m-label">Current CAC</div>
+      <div class="m-val amber">$59.86</div>
+      <div class="m-badge badge-down">May 2026 — +54% from best</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 3 — REVENUE CHART
+     ============================================================ -->
+<div class="section">
+  <div class="chart-card">
+    <div class="chart-card-title">Monthly revenue — first-time vs returning</div>
+    <div class="chart-card-sub">Stacked bars with Spend % of Net overlay (dashed line). Red zone = above 44% ceiling.</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#B6637B"></div>First-time revenue</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#5DCAA5"></div>Returning revenue</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#EF9F27"></div>Spend % of Net (right axis)</div>
+    </div>
+    <div class="chart-wrap" style="height:280px">
+      <canvas id="revChart" role="img" aria-label="Monthly first-time vs returning revenue stacked bar chart with spend efficiency overlay, Mar 2025 through Jun 2026" width="2582" height="560" style="display: block; box-sizing: border-box; height: 280px; width: 1291px;"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 4 — CAC + SPEND% NET NEW
+     ============================================================ -->
+<div class="section">
+  <div class="chart-card">
+    <div class="chart-card-title">New customer acquisition efficiency — CAC &amp; Spend % of Net New</div>
+    <div class="chart-card-sub">Ideal Spend % of Net New ceiling: 80–90%. Above 100% = spending more than customers generate on first order.</div>
+    <div class="flag-row">
+      <span class="flag green">Aug 2025: $39 CAC — best month</span>
+      <span class="flag green">Nov 2025: 33.7% Spend/Net — peak efficiency</span>
+      <span class="flag red">Mar 2026: 98.4% Spend/Net New — ceiling breach</span>
+      <span class="flag red">Apr 2026: 110.4% — above 100%</span>
+      <span class="flag red">May 2026: 108.5% — above 100%</span>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#85B7EB"></div>CAC (customer ID based, left axis)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ECACB4"></div>Spend % of Net New (right axis)</div>
+    </div>
+    <div class="chart-wrap" style="height:240px">
+      <canvas id="cacChart" role="img" aria-label="CAC and spend percent of net new monthly trend over 15 months" width="2582" height="480" style="display: block; box-sizing: border-box; height: 240px; width: 1291px;"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 5 — TTS + AOV CHARTS
+     ============================================================ -->
+<div class="section">
+  <div class="chart-grid-2" style="gap:14px">
+
+    <div class="chart-card">
+      <div class="chart-card-title">TikTok Shop growth — revenue &amp; orders</div>
+      <div class="chart-card-sub">TTS was &lt;1% of total in Mar–May 2025 → 21% of total by Feb 2026.</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#AFA9EC"></div>TTS revenue</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#5DCAA5"></div>TTS orders (right axis)</div>
+      </div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="ttsChart" role="img" aria-label="TikTok Shop monthly revenue and order volume trend" width="1452" height="400" style="display: block; box-sizing: border-box; height: 200px; width: 726px;"></canvas>
+      </div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
+        First-time customer % on TTS: 78% in Mar 2025 → normalized to ~49–51% by Jan 2026.
+        TTS now retains customers effectively alongside .com.
+      </p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-title">TTS AOV vs .com AOV</div>
+      <div class="chart-card-sub">TTS AOV runs ~$28–$32 below .com. Volume driver, not revenue-per-customer driver.</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#AFA9EC"></div>TTS AOV</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#5DCAA5; border-style: dashed"></div>.com AOV (dashed)</div>
+      </div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="aovChart" role="img" aria-label="TTS vs dot com AOV comparison trend" width="1011" height="400" style="display: block; box-sizing: border-box; height: 200px; width: 505px;"></canvas>
+      </div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
+        TTS customers cost significantly less to acquire (CAC $13–$37) vs .com ($46–$72 recent months).
+        Lower AOV is offset by lower acquisition cost.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 6 — CHANNEL PERFORMANCE
+     ============================================================ -->
+<div class="section" id="s-channels">
+  <div class="chrome-divider"></div>
+  <div class="section-label">Channel performance — trailing 15 months</div>
+
+  <div class="chart-grid-2">
+
+    <div class="chart-card">
+      <div class="chart-card-title">Spend by channel — 15-month total</div>
+      <div class="chart-card-sub">Sorted by total spend. CPA = platform-reported conversions.</div>
+      <div id="channelRows" style="margin-top:4px">
+    <div class="ch-row">
+      <div class="ch-name">Facebook</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:100%;background:#B6637B"></div></div>
+      <div class="ch-spend">$8640K</div>
+      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Consistent</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">TTS GMV Max</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:20%;background:#AFA9EC"></div></div>
+      <div class="ch-spend">$1740K</div>
+      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">TTS only</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">Google</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:20%;background:#85B7EB"></div></div>
+      <div class="ch-spend">$1739K</div>
+      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Scaled Apr26</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">YouTube</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:19%;background:#5DCAA5"></div></div>
+      <div class="ch-spend">$1640K</div>
+      <div class="ch-note" style="color:var(--teal);font-family:var(--font-mono)">★ Best CPA</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">TikTok</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:14%;background:#EF9F27"></div></div>
+      <div class="ch-spend">$1220K</div>
+      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Steady</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">AppLovin</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:8%;background:#E24B4A"></div></div>
+      <div class="ch-spend">$692K</div>
+      <div class="ch-note" style="color:var(--red);font-family:var(--font-mono)">CPA rising ⚠</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">Influencer</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:2%;background:#A9A4A0"></div></div>
+      <div class="ch-spend">$191K</div>
+      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Sporadic</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">Pinterest</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:2%;background:#D85A30"></div></div>
+      <div class="ch-spend">$200K</div>
+      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">View-through</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">Snapchat</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:2%;background:#ECACB4"></div></div>
+      <div class="ch-spend">$136K</div>
+      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">New Apr 26</div>
+    </div>
+    <div class="ch-row">
+      <div class="ch-name">Impact</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:1%;background:#639922"></div></div>
+      <div class="ch-spend">$107K</div>
+      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Efficient</div>
+    </div></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-title">AppLovin CPA deterioration</div>
+      <div class="chart-card-sub">CPA rose +86% in 6 months — audience saturation signal.</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="appChart" role="img" aria-label="AppLovin monthly CPA trend showing deterioration" width="1011" height="400" style="display: block; box-sizing: border-box; height: 200px; width: 505px;"></canvas>
+      </div>
+      <div style="margin-top:12px">
+        <div class="flag-row">
+          <span class="flag green">Aug–Nov 2025: CPA $64–$67</span>
+          <span class="flag red">Mar–May 2026: CPA $106–$119</span>
+        </div>
+        <p style="font-size:11px;color:var(--text-muted);line-height:1.5">
+          Spend also scaled ($42K → $100K/mo) while platform conversions dropped. Action: audit creative refresh cadence; consider pausing and resetting targeting.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 7 — INTERNATIONAL
+     ============================================================ -->
+<div class="section" id="s-intl">
+  <div class="chrome-divider"></div>
+  <div class="section-label">International breakdown — trailing 15 months</div>
+
+  <div class="chart-card" style="margin-bottom:14px">
+    <div class="chart-card-title">US vs UK vs Canada — key metrics</div>
+    <div class="chart-card-sub">Click tabs to switch views.</div>
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="showIntl(&#39;rev&#39;,this)">Revenue &amp; orders</button>
+      <button class="tab-btn" onclick="showIntl(&#39;eff&#39;,this)">Efficiency</button>
+      <button class="tab-btn" onclick="showIntl(&#39;ftpct&#39;,this)">New customer mix</button>
+    </div>
+    <div id="intlView"><table class="data-table"><thead><tr><th>Market</th><th>T15 Revenue</th><th>T15 Orders</th><th>Avg AOV</th><th>TTS Rev</th></tr></thead><tbody><tr><td>🇺🇸 US Total</td><td>$40.88M</td><td>674,505</td><td>$60.60</td><td>$5.48M (13.4%)</td></tr><tr><td>🇬🇧 UK</td><td>$528K</td><td>17,875</td><td>$29.58</td><td>$94K (17.7%)</td></tr><tr><td>🇨🇦 Canada</td><td>$1.51M</td><td>17,767</td><td>$84.91</td><td>— (no TTS)</td></tr><tr><td>Intl % of US</td><td>5.2%</td><td>5.3%</td><td>↑ vs US</td><td>UK growing</td></tr></tbody></table></div>
+  </div>
+
+  <div class="chart-grid-eq">
+
+    <div class="chart-card">
+      <div class="chart-card-title">UK — Spend % of Net trend</div>
+      <div class="chart-card-sub">Ceiling 44%. UK has been well above ceiling for most of the window.</div>
+      <div class="flag-row">
+        <span class="flag red">Mar 2025: 119%</span>
+        <span class="flag amber">Jun 2025: 111%</span>
+        <span class="flag green">Apr 2026: 54% — improving</span>
+      </div>
+      <div class="chart-wrap" style="height:160px">
+        <canvas id="ukChart" role="img" aria-label="UK spend percent of net monthly trend" width="1232" height="320" style="display: block; box-sizing: border-box; height: 160px; width: 616px;"></canvas>
+      </div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
+        UK is 100% Facebook spend + small TTS since Oct 2025. TTS launch immediately improved economics.
+        Fix: diversify to TikTok paid + Google + scale TTS.
+      </p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-title">Canada — Spend % of Net trend</div>
+      <div class="chart-card-sub">Near-zero paid spend. $85–$93 AOV — highest of any market.</div>
+      <div class="flag-row">
+        <span class="flag green">Jul–Sep 2025: organic only</span>
+        <span class="flag green">2026: 3–9% — highly efficient</span>
+      </div>
+      <div class="chart-wrap" style="height:160px">
+        <canvas id="caChart" role="img" aria-label="Canada spend percent of net monthly trend" width="1232" height="320" style="display: block; box-sizing: border-box; height: 160px; width: 616px;"></canvas>
+      </div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
+        Canada is under-invested. No paid social, no TikTok Shop, no Facebook.
+        Recommended test: $15–$20K/mo Facebook + TikTok Shop Canada launch.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 8 — DIAGNOSTICS & GAPS
+     ============================================================ -->
+<div class="section" id="s-gaps">
+  <div class="chrome-divider"></div>
+  <div class="section-label">Diagnostics &amp; data gaps</div>
+
+  <div class="gap-box red">
+    <div class="gap-title">🔴 Critical — Spend % of Net New breached 100% in Mar–May 2026</div>
+    <div class="gap-body">You're spending more acquiring new customers than those customers generate in first-order revenue. At $15.99–$21.99/set, LTV payback must be modeled. Without cohort LTV in this tracker there's no visibility into whether CAC $50–$60 is sustainable. <strong>Add: cohort LTV at 30/60/90/180 days per acquisition channel.</strong></div>
+  </div>
+
+  <div class="gap-box amber">
+    <div class="gap-title">🟡 AppLovin CPA up 75–86% over 6 months — saturation signal</div>
+    <div class="gap-body">CPA went from $64–$67 (Aug–Nov 2025) to $107–$119 (Mar–May 2026) while spend also scaled to $60–$100K/mo. Platform conversions dropped despite higher spend. Classic audience saturation or creative fatigue on a performance network. <strong>Action: audit AppLovin creative refresh cadence; consider pausing and resetting.</strong></div>
+  </div>
+
+  <div class="gap-box amber">
+    <div class="gap-title">🟡 Google spend scaled 2.5× in Apr 2026 with unclear incremental signal</div>
+    <div class="gap-body">Google jumped from $108–$150K range to $219K in Apr 2026. CPA held at $9.33 but blended efficiency degraded that month (Spend % of Net 44%). Worth isolating whether the scale-up contributed incrementally or cannibalized organic. <strong>Add: Google incrementality test or brand vs. non-brand split.</strong></div>
+  </div>
+
+  <div class="gap-box purple">
+    <div class="gap-title">🟣 Snapchat launched Apr 2026 — early CPA $18.77, watch months 2–3</div>
+    <div class="gap-body">$31K spend, 1,669 platform conversions, $78.47 AOV reported. CPA is low vs other paid social but this was month one. Watch for CPA drift in months 2–3 as initial audience skims. Positive signal given press-on nails and Snapchat's Gen Z female demo alignment.</div>
+  </div>
+
+  <div class="gap-box amber">
+    <div class="gap-title">🟠 UK needs TikTok Shop scaling + diversified paid stack</div>
+    <div class="gap-body">UK is 100% Facebook + tiny TTS since Oct 2025. Spend % of Net routinely 70–120%. TTS launch in Oct 2025 immediately improved UK economics. Full UK channel diversification + TikTok Shop scaling would likely bring Spend % of Net into 40–60% range.</div>
+  </div>
+
+  <div class="gap-box teal">
+    <div class="gap-title">🔵 Canada: organic-only market with $75–$93 AOV — ready for paid activation</div>
+    <div class="gap-body">Canada generating $75K–$115K/month with near-zero paid. AOV premium over US suggests either different SKU mix or stronger WTP. No TikTok Shop, no Facebook, no paid social in Canada. <strong>Recommended test: $15–$20K/mo Facebook + TikTok Shop Canada launch.</strong></div>
+  </div>
+
+  <div style="margin-top:20px">
+    <div class="section-label">Data gaps to close</div>
+    <div class="missing-grid">
+      <div class="missing-card"><div class="miss-label">Missing</div><div class="miss-val">Cohort LTV</div><div class="miss-sub">30/60/90/180 day by channel</div></div>
+      <div class="missing-card"><div class="miss-label">Missing</div><div class="miss-val">COGS / Margin</div><div class="miss-sub">To validate CAC payback</div></div>
+      <div class="missing-card"><div class="miss-label">Missing</div><div class="miss-val">Ulta/Sephora</div><div class="miss-sub">Retail halo on DTC not tracked</div></div>
+      <div class="missing-card"><div class="miss-label">Missing</div><div class="miss-val">Email/SMS rev</div><div class="miss-sub">Owned channel attribution</div></div>
+      <div class="missing-card"><div class="miss-label">Missing</div><div class="miss-val">Repeat rate</div><div class="miss-sub">By channel, by SKU</div></div>
+      <div class="missing-card"><div class="miss-label">Missing</div><div class="miss-val">SKU mix</div><div class="miss-sub">TTS vs .com AOV gap driver</div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  Glamnetic · DTC Performance Dashboard · Data through Jun 2026 (partial) · Built for internal use
+</footer>
+
+<!-- ============================================================
+     ██████████████████████████████████████████████████████████
+     DATA SECTION — UPDATE NUMBERS HERE EACH MONTH
+     ██████████████████████████████████████████████████████████
+
+     HOW TO UPDATE:
+     1. Open this file in any text editor (TextEdit, Notepad, VS Code)
+     2. Find this section (search for "DATA SECTION")
+     3. Update the arrays below — each position = one month
+     4. Month order: Mar25, Apr25, May25, Jun25, Jul25, Aug25,
+                     Sep25, Oct25, Nov25, Dec25, Jan26, Feb26,
+                     Mar26, Apr26, May26, Jun26
+     5. Save the file and re-upload to GitHub
+
+     RULES:
+     - Keep commas between numbers, don't add/remove items
+     - Dollar amounts: no $ signs or commas, just the number
+       e.g. $1,101,257 → 1101257
+     - Percentages: just the number, no % sign
+       e.g. 44.9% → 44.9
+     - If a month is partial, still include it as the last value
+     ============================================================ -->
+<script>
+
+/* ── MONTH LABELS ───────────────────────────────────────────
+   One label per month. Add new month to end when rolling forward.
+   ─────────────────────────────────────────────────────────── */
+const MONTHS = [
+  'Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25',
+  'Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26',
+  'Mar 26','Apr 26','May 26','Jun 26'
+];
+
+/* ── REVENUE DATA ($) ───────────────────────────────────────
+   First-time (new customer) revenue per month
+   ─────────────────────────────────────────────────────────── */
+const FIRST_TIME_REV = [
+  1101257, 1114357, 1056490, 1091581, 1252830, 1529988,
+  1479815, 1107219, 1823201, 1290230, 1327778, 1067798,
+  1172213, 1222434, 1089620, 366407
+];
+
+/* ── REVENUE DATA ($) ───────────────────────────────────────
+   Returning customer revenue per month
+   ─────────────────────────────────────────────────────────── */
+const RETURNING_REV = [
+  945707,  959651,  1252661, 1150372, 1165307, 1730467,
+  1387698, 1319336, 2261496, 1093871, 1661716, 1289313,
+  1619128, 1842109, 1507380, 597228
+];
+
+/* ── EFFICIENCY METRICS (%) ─────────────────────────────────
+   Spend % of Net = Total marketing spend ÷ total net revenue × 100
+   Ceiling: 44%
+   ─────────────────────────────────────────────────────────── */
+const SPEND_PCT_NET = [
+  44.9, 46.0, 41.6, 39.9, 38.7, 30.2,
+  36.4, 40.1, 33.7, 43.8, 37.9, 42.9,
+  41.3, 44.0, 45.5, 35.4
+];
+
+/* ── CAC ($) ────────────────────────────────────────────────
+   Customer Acquisition Cost — customer ID based
+   ─────────────────────────────────────────────────────────── */
+const CAC = [
+  45.4, 46.2, 52.2, 50.0, 45.9, 39.0,
+  41.9, 49.4, 42.9, 42.0, 46.6, 51.2,
+  50.5, 58.7, 59.9, 52.0
+];
+
+/* ── SPEND % OF NET NEW (%) ─────────────────────────────────
+   Total marketing spend ÷ first-time net revenue × 100
+   Ceiling: 80–90%. Above 100% = overspending on new customers.
+   ─────────────────────────────────────────────────────────── */
+const SPEND_PCT_NET_NEW = [
+  83.5, 85.7, 90.8, 81.9, 74.8, 64.3,
+  70.6, 87.9, 75.5, 80.9, 85.4, 94.6,
+  98.4, 110.4, 108.5, 93.1
+];
+
+/* ── TIKTOK SHOP REVENUE ($) ────────────────────────────────
+   TTS net revenue per month
+   ─────────────────────────────────────────────────────────── */
+const TTS_REV = [
+  124587, 130538, 119704, 117727, 190924, 415787,
+  412419, 394480, 615833, 357562, 555975, 470686,
+  475041, 554436, 421270, 122006
+];
+
+/* ── TIKTOK SHOP ORDERS ─────────────────────────────────────
+   TTS order count per month
+   ─────────────────────────────────────────────────────────── */
+const TTS_ORDERS = [
+  3416,  3611,  3108,  2898,  4747,  9779,
+  10114, 10371, 15943, 10996, 14360, 12253,
+  13177, 14534, 11254, 3460
+];
+
+/* ── AOV — TTS vs .COM ($) ──────────────────────────────────
+   Average Order Value for TikTok Shop vs .com website
+   ─────────────────────────────────────────────────────────── */
+const TTS_AOV = [
+  36.47, 36.15, 38.51, 40.62, 40.22, 42.52,
+  40.78, 38.04, 38.63, 32.52, 38.72, 38.41,
+  36.05, 38.15, 37.43, 35.26
+];
+const COM_AOV = [
+  59.26, 58.20, 65.02, 65.85, 67.81, 71.25,
+  68.83, 69.04, 68.92, 60.25, 68.48, 66.84,
+  65.39, 70.71, 68.85, 70.34
+];
+
+/* ── APPLOVIN CPA ($) ───────────────────────────────────────
+   AppLovin platform-reported cost per acquisition
+   ─────────────────────────────────────────────────────────── */
+const APPLOVIN_CPA = [
+  80.4, 58.3, 70.1, 75.9, 71.1, 67.2,
+  66.4, 67.3, 64.3, 87.6, 123.0, 95.8,
+  106.4, 112.5, 118.5, null
+];
+
+/* ── UK SPEND % OF NET (%) ──────────────────────────────────
+   UK market efficiency — same ceiling as US (44%)
+   ─────────────────────────────────────────────────────────── */
+const UK_SPEND_PCT = [
+  119.3, 82.2, 118.5, 110.5, 99.4, 83.0,
+  88.1, 100.6, 71.5, 78.9, 72.7, 88.1,
+  77.3, 54.1, 60.6, 57.0
+];
+
+/* ── CANADA SPEND % OF NET (%) ──────────────────────────────
+   Canada market efficiency — very low, mostly organic
+   ─────────────────────────────────────────────────────────── */
+const CA_SPEND_PCT = [
+  0.3, 0, 0, 0, 0, 0,
+  0.4, 2.9, 3.8, 7.4, 6.5, 8.4,
+  8.8, 4.7, 3.8, 0.1
+];
+
+/* ── CHANNEL SPEND TABLE ────────────────────────────────────
+   Edit name, total 15-month spend ($), CPA ($), and note.
+   Sorted by spend descending. Color = hex code for bar.
+   ─────────────────────────────────────────────────────────── */
+const CHANNELS = [
+  { name: 'Facebook',     spend: 8640449, cpa: 37.27,  note: 'Consistent',  color: '#B6637B' },
+  { name: 'TTS GMV Max',  spend: 1740065, cpa: null,   note: 'TTS only',    color: '#AFA9EC' },
+  { name: 'Google',       spend: 1739086, cpa: 10.44,  note: 'Scaled Apr26',color: '#85B7EB' },
+  { name: 'YouTube',      spend: 1639988, cpa: 8.07,   note: '★ Best CPA',  color: '#5DCAA5' },
+  { name: 'TikTok',       spend: 1220447, cpa: 23.12,  note: 'Steady',      color: '#EF9F27' },
+  { name: 'AppLovin',     spend: 692254,  cpa: 84.77,  note: 'CPA rising ⚠',color: '#E24B4A' },
+  { name: 'Influencer',   spend: 190533,  cpa: null,   note: 'Sporadic',    color: '#A9A4A0' },
+  { name: 'Pinterest',    spend: 199887,  cpa: 0.42,   note: 'View-through',color: '#D85A30' },
+  { name: 'Snapchat',     spend: 136369,  cpa: 27.76,  note: 'New Apr 26',  color: '#ECACB4' },
+  { name: 'Impact',       spend: 106880,  cpa: 4.89,   note: 'Efficient',   color: '#639922' },
+];
+
+/* ─────────────────────────────────────────────────────────────
+   END OF DATA SECTION — do not edit below this line
+   unless you know what you're doing
+   ───────────────────────────────────────────────────────────── */
+
+/* ── CHART DEFAULTS ── */
+const GRID = 'rgba(255,255,255,0.06)';
+const TICK = '#666260';
+const chartDefaults = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { ticks: { color: TICK, font: { size: 9, family: "'JetBrains Mono', monospace" }, maxRotation: 45, autoSkip: false }, grid: { color: GRID } },
+    y: { ticks: { color: TICK, font: { size: 9 } }, grid: { color: GRID } }
+  }
+};
+
+/* ── REVENUE CHART ── */
+new Chart(document.getElementById('revChart'), {
+  type: 'bar',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      { label: 'First-time', data: FIRST_TIME_REV, backgroundColor: '#B6637B', stack: 'a' },
+      { label: 'Returning',  data: RETURNING_REV,  backgroundColor: '#1D9E75', stack: 'a' },
+      { label: 'Spend % Net', data: SPEND_PCT_NET, type: 'line', yAxisID: 'y1',
+        borderColor: '#EF9F27', borderWidth: 1.5, pointRadius: 3,
+        pointBackgroundColor: '#EF9F27', tension: 0.3, borderDash: [5,3] }
+    ]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: chartDefaults.scales.x,
+      y: { stacked: true, ticks: { color: TICK, font: { size: 9 }, callback: v => '$' + (v >= 1e6 ? (v/1e6).toFixed(1)+'M' : (v/1e3).toFixed(0)+'K') }, grid: { color: GRID } },
+      y1: { position: 'right', min: 20, max: 55, ticks: { color: TICK, font: { size: 9 }, callback: v => v + '%' }, grid: { display: false } }
+    }
+  }
+});
+
+/* ── CAC CHART ── */
+new Chart(document.getElementById('cacChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      { label: 'CAC', data: CAC, borderColor: '#85B7EB', backgroundColor: 'rgba(133,183,235,0.06)',
+        borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#85B7EB', tension: 0.3, yAxisID: 'y' },
+      { label: 'Spend % Net New', data: SPEND_PCT_NET_NEW, borderColor: '#ECACB4', backgroundColor: 'rgba(236,172,180,0.05)',
+        borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#ECACB4', tension: 0.3, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: chartDefaults.scales.x,
+      y: { ticks: { color: TICK, font: { size: 9 }, callback: v => '$' + v }, grid: { color: GRID } },
+      y1: { position: 'right', min: 60, max: 120, ticks: { color: TICK, font: { size: 9 }, callback: v => v + '%' }, grid: { display: false } }
+    }
+  }
+});
+
+/* ── TTS CHART ── */
+new Chart(document.getElementById('ttsChart'), {
+  type: 'bar',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      { label: 'TTS Revenue', data: TTS_REV, backgroundColor: '#7F77DD', yAxisID: 'y' },
+      { label: 'TTS Orders', data: TTS_ORDERS, type: 'line', borderColor: '#5DCAA5',
+        borderWidth: 1.5, pointRadius: 2, pointBackgroundColor: '#5DCAA5', tension: 0.3, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: chartDefaults.scales.x,
+      y: { ticks: { color: TICK, font: { size: 9 }, callback: v => '$' + (v/1e3).toFixed(0)+'K' }, grid: { color: GRID } },
+      y1: { position: 'right', ticks: { color: TICK, font: { size: 9 } }, grid: { display: false } }
+    }
+  }
+});
+
+/* ── AOV CHART ── */
+new Chart(document.getElementById('aovChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      { label: 'TTS AOV', data: TTS_AOV, borderColor: '#AFA9EC', borderWidth: 2,
+        pointRadius: 3, pointBackgroundColor: '#AFA9EC', tension: 0.3 },
+      { label: '.com AOV', data: COM_AOV, borderColor: '#5DCAA5', borderWidth: 2,
+        pointRadius: 3, pointBackgroundColor: '#5DCAA5', tension: 0.3, borderDash: [5,3] }
+    ]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: chartDefaults.scales.x,
+      y: { ticks: { color: TICK, font: { size: 9 }, callback: v => '$' + v }, grid: { color: GRID } }
+    }
+  }
+});
+
+/* ── APPLOVIN CPA CHART ── */
+new Chart(document.getElementById('appChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [{
+      label: 'AppLovin CPA', data: APPLOVIN_CPA, borderColor: '#E24B4A',
+      backgroundColor: 'rgba(226,75,74,0.07)', borderWidth: 2,
+      pointRadius: 3, pointBackgroundColor: '#E24B4A', tension: 0.3, fill: true,
+      spanGaps: false
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: chartDefaults.scales.x,
+      y: { ticks: { color: TICK, font: { size: 9 }, callback: v => '$' + v }, grid: { color: GRID } }
+    }
+  }
+});
+
+/* ── UK CHART ── */
+new Chart(document.getElementById('ukChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [{
+      label: 'UK Spend % Net', data: UK_SPEND_PCT,
+      borderColor: '#ECACB4', backgroundColor: 'rgba(236,172,180,0.07)',
+      borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#ECACB4', tension: 0.3, fill: true
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: chartDefaults.scales.x,
+      y: { ticks: { color: TICK, font: { size: 9 }, callback: v => v + '%' }, grid: { color: GRID } }
+    }
+  }
+});
+
+/* ── CANADA CHART ── */
+new Chart(document.getElementById('caChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [{
+      label: 'Canada Spend % Net', data: CA_SPEND_PCT,
+      borderColor: '#5DCAA5', backgroundColor: 'rgba(93,202,165,0.07)',
+      borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#5DCAA5', tension: 0.3, fill: true
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: chartDefaults.scales.x,
+      y: { ticks: { color: TICK, font: { size: 9 }, callback: v => v + '%' }, grid: { color: GRID } }
+    }
+  }
+});
+
+/* ── CHANNEL ROWS ── */
+const maxSpend = Math.max(...CHANNELS.map(c => c.spend));
+const cRows = document.getElementById('channelRows');
+CHANNELS.forEach(c => {
+  const pct = (c.spend / maxSpend * 100).toFixed(0);
+  const cpaStr = c.cpa ? '$' + c.cpa.toFixed(2) : '—';
+  const noteColor = c.note.includes('⚠') ? 'var(--red)' : c.note.includes('★') ? 'var(--teal)' : 'var(--text-muted)';
+  cRows.innerHTML += `
+    <div class="ch-row">
+      <div class="ch-name">${c.name}</div>
+      <div class="ch-bar-bg"><div class="ch-bar" style="width:${pct}%;background:${c.color}"></div></div>
+      <div class="ch-spend">$${(c.spend/1e3).toFixed(0)}K</div>
+      <div class="ch-note" style="color:${noteColor};font-family:var(--font-mono)">${c.note}</div>
+    </div>`;
+});
+
+/* ── INTERNATIONAL TABLE ── */
+const INTL_DATA = {
+  rev: {
+    headers: ['Market', 'T15 Revenue', 'T15 Orders', 'Avg AOV', 'TTS Rev'],
+    rows: [
+      ['🇺🇸 US Total', '$40.88M', '674,505', '$60.60', '$5.48M (13.4%)'],
+      ['🇬🇧 UK',       '$528K',   '17,875',  '$29.58', '$94K (17.7%)'],
+      ['🇨🇦 Canada',   '$1.51M',  '17,767',  '$84.91', '— (no TTS)'],
+      ['Intl % of US', '5.2%', '5.3%', '↑ vs US', 'UK growing'],
+    ]
+  },
+  eff: {
+    headers: ['Market', 'Avg CAC', 'Best Spend/Net', 'Worst Spend/Net', 'Trend'],
+    rows: [
+      ['🇺🇸 US',      '$47.73', '33.7% (Nov25)', '45.5% (May26)', 'Pressure in 2026'],
+      ['🇬🇧 UK',      '$31.39', '54.1% (Apr26)', '119.3% (Mar25)','Improving slowly'],
+      ['🇨🇦 Canada',  '$4.69',  '~0% (organic)', '8.8% (Mar26)',  'Near-free acq.'],
+      ['Note', 'UK CAC low: FB only', 'CA: near-zero paid', '—', 'UK needs diversif.'],
+    ]
+  },
+  ftpct: {
+    headers: ['Market', 'Avg FT Rev %', 'FT AOV', 'Ret AOV', 'Signal'],
+    rows: [
+      ['🇺🇸 US',     '46.7%', '$56.06', '$65.24', 'Shifting to retention'],
+      ['🇬🇧 UK',     '71.9%', '$28.05', '$34.34', 'Mostly new customers'],
+      ['🇨🇦 Canada', '47.9%', '$79.72', '$90.33', 'Balanced; high LTV signal'],
+      ['Action', 'Shore up new acq', 'Build retention', 'Scale paid', '—'],
+    ]
+  }
+};
+
+function showIntl(key, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = INTL_DATA[key];
+  let html = `<table class="data-table"><thead><tr>${d.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+  d.rows.forEach(r => {
+    html += `<tr>${r.map((c, i) => `<td>${c}</td>`).join('')}</tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('intlView').innerHTML = html;
+}
+showIntl('rev', document.querySelector('.tab-btn'));
+
+</script>
+
+
+</body></html>
