@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- saved from url=(0060)file:///Users/estherhwang/Downloads/glamnetic_dashboard.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Glamnetic · DTC Performance Dashboard</title>
-<link href="./Glamnetic · DTC Performance Dashboard_files/css2" rel="stylesheet">
-<script src="./Glamnetic · DTC Performance Dashboard_files/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 /* ============================================================
    GLAMNETIC DTC DASHBOARD — glamnetic_dashboard.html
@@ -279,9 +279,9 @@ body {
   </div>
   <nav class="header-nav">
     <button class="nav-btn active" onclick="scrollTo(0,0)">Overview</button>
-    <button class="nav-btn" onclick="document.getElementById(&#39;s-channels&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Channels</button>
-    <button class="nav-btn" onclick="document.getElementById(&#39;s-intl&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">International</button>
-    <button class="nav-btn" onclick="document.getElementById(&#39;s-gaps&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Diagnostics</button>
+    <button class="nav-btn" onclick="document.getElementById('s-channels').scrollIntoView({behavior:'smooth'})">Channels</button>
+    <button class="nav-btn" onclick="document.getElementById('s-intl').scrollIntoView({behavior:'smooth'})">International</button>
+    <button class="nav-btn" onclick="document.getElementById('s-gaps').scrollIntoView({behavior:'smooth'})">Diagnostics</button>
   </nav>
   <div class="header-badge">Last data: Jun 2026 (partial)</div>
 </header>
@@ -379,7 +379,7 @@ body {
       <div class="legend-item"><div class="legend-dot" style="background:#EF9F27"></div>Spend % of Net (right axis)</div>
     </div>
     <div class="chart-wrap" style="height:280px">
-      <canvas id="revChart" role="img" aria-label="Monthly first-time vs returning revenue stacked bar chart with spend efficiency overlay, Mar 2025 through Jun 2026" width="2582" height="560" style="display: block; box-sizing: border-box; height: 280px; width: 1291px;"></canvas>
+      <canvas id="revChart" role="img" aria-label="Monthly first-time vs returning revenue stacked bar chart with spend efficiency overlay, Mar 2025 through Jun 2026"></canvas>
     </div>
   </div>
 </div>
@@ -403,7 +403,7 @@ body {
       <div class="legend-item"><div class="legend-dot" style="background:#ECACB4"></div>Spend % of Net New (right axis)</div>
     </div>
     <div class="chart-wrap" style="height:240px">
-      <canvas id="cacChart" role="img" aria-label="CAC and spend percent of net new monthly trend over 15 months" width="2582" height="480" style="display: block; box-sizing: border-box; height: 240px; width: 1291px;"></canvas>
+      <canvas id="cacChart" role="img" aria-label="CAC and spend percent of net new monthly trend over 15 months"></canvas>
     </div>
   </div>
 </div>
@@ -422,7 +422,7 @@ body {
         <div class="legend-item"><div class="legend-dot" style="background:#5DCAA5"></div>TTS orders (right axis)</div>
       </div>
       <div class="chart-wrap" style="height:200px">
-        <canvas id="ttsChart" role="img" aria-label="TikTok Shop monthly revenue and order volume trend" width="1452" height="400" style="display: block; box-sizing: border-box; height: 200px; width: 726px;"></canvas>
+        <canvas id="ttsChart" role="img" aria-label="TikTok Shop monthly revenue and order volume trend"></canvas>
       </div>
       <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
         First-time customer % on TTS: 78% in Mar 2025 → normalized to ~49–51% by Jan 2026.
@@ -438,7 +438,7 @@ body {
         <div class="legend-item"><div class="legend-dot" style="background:#5DCAA5; border-style: dashed"></div>.com AOV (dashed)</div>
       </div>
       <div class="chart-wrap" style="height:200px">
-        <canvas id="aovChart" role="img" aria-label="TTS vs dot com AOV comparison trend" width="1011" height="400" style="display: block; box-sizing: border-box; height: 200px; width: 505px;"></canvas>
+        <canvas id="aovChart" role="img" aria-label="TTS vs dot com AOV comparison trend"></canvas>
       </div>
       <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
         TTS customers cost significantly less to acquire (CAC $13–$37) vs .com ($46–$72 recent months).
@@ -461,74 +461,14 @@ body {
     <div class="chart-card">
       <div class="chart-card-title">Spend by channel — 15-month total</div>
       <div class="chart-card-sub">Sorted by total spend. CPA = platform-reported conversions.</div>
-      <div id="channelRows" style="margin-top:4px">
-    <div class="ch-row">
-      <div class="ch-name">Facebook</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:100%;background:#B6637B"></div></div>
-      <div class="ch-spend">$8640K</div>
-      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Consistent</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">TTS GMV Max</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:20%;background:#AFA9EC"></div></div>
-      <div class="ch-spend">$1740K</div>
-      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">TTS only</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">Google</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:20%;background:#85B7EB"></div></div>
-      <div class="ch-spend">$1739K</div>
-      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Scaled Apr26</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">YouTube</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:19%;background:#5DCAA5"></div></div>
-      <div class="ch-spend">$1640K</div>
-      <div class="ch-note" style="color:var(--teal);font-family:var(--font-mono)">★ Best CPA</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">TikTok</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:14%;background:#EF9F27"></div></div>
-      <div class="ch-spend">$1220K</div>
-      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Steady</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">AppLovin</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:8%;background:#E24B4A"></div></div>
-      <div class="ch-spend">$692K</div>
-      <div class="ch-note" style="color:var(--red);font-family:var(--font-mono)">CPA rising ⚠</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">Influencer</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:2%;background:#A9A4A0"></div></div>
-      <div class="ch-spend">$191K</div>
-      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Sporadic</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">Pinterest</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:2%;background:#D85A30"></div></div>
-      <div class="ch-spend">$200K</div>
-      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">View-through</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">Snapchat</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:2%;background:#ECACB4"></div></div>
-      <div class="ch-spend">$136K</div>
-      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">New Apr 26</div>
-    </div>
-    <div class="ch-row">
-      <div class="ch-name">Impact</div>
-      <div class="ch-bar-bg"><div class="ch-bar" style="width:1%;background:#639922"></div></div>
-      <div class="ch-spend">$107K</div>
-      <div class="ch-note" style="color:var(--text-muted);font-family:var(--font-mono)">Efficient</div>
-    </div></div>
+      <div id="channelRows" style="margin-top:4px"></div>
     </div>
 
     <div class="chart-card">
       <div class="chart-card-title">AppLovin CPA deterioration</div>
       <div class="chart-card-sub">CPA rose +86% in 6 months — audience saturation signal.</div>
       <div class="chart-wrap" style="height:200px">
-        <canvas id="appChart" role="img" aria-label="AppLovin monthly CPA trend showing deterioration" width="1011" height="400" style="display: block; box-sizing: border-box; height: 200px; width: 505px;"></canvas>
+        <canvas id="appChart" role="img" aria-label="AppLovin monthly CPA trend showing deterioration"></canvas>
       </div>
       <div style="margin-top:12px">
         <div class="flag-row">
@@ -555,11 +495,11 @@ body {
     <div class="chart-card-title">US vs UK vs Canada — key metrics</div>
     <div class="chart-card-sub">Click tabs to switch views.</div>
     <div class="tab-row">
-      <button class="tab-btn active" onclick="showIntl(&#39;rev&#39;,this)">Revenue &amp; orders</button>
-      <button class="tab-btn" onclick="showIntl(&#39;eff&#39;,this)">Efficiency</button>
-      <button class="tab-btn" onclick="showIntl(&#39;ftpct&#39;,this)">New customer mix</button>
+      <button class="tab-btn active" onclick="showIntl('rev',this)">Revenue &amp; orders</button>
+      <button class="tab-btn" onclick="showIntl('eff',this)">Efficiency</button>
+      <button class="tab-btn" onclick="showIntl('ftpct',this)">New customer mix</button>
     </div>
-    <div id="intlView"><table class="data-table"><thead><tr><th>Market</th><th>T15 Revenue</th><th>T15 Orders</th><th>Avg AOV</th><th>TTS Rev</th></tr></thead><tbody><tr><td>🇺🇸 US Total</td><td>$40.88M</td><td>674,505</td><td>$60.60</td><td>$5.48M (13.4%)</td></tr><tr><td>🇬🇧 UK</td><td>$528K</td><td>17,875</td><td>$29.58</td><td>$94K (17.7%)</td></tr><tr><td>🇨🇦 Canada</td><td>$1.51M</td><td>17,767</td><td>$84.91</td><td>— (no TTS)</td></tr><tr><td>Intl % of US</td><td>5.2%</td><td>5.3%</td><td>↑ vs US</td><td>UK growing</td></tr></tbody></table></div>
+    <div id="intlView"></div>
   </div>
 
   <div class="chart-grid-eq">
@@ -573,7 +513,7 @@ body {
         <span class="flag green">Apr 2026: 54% — improving</span>
       </div>
       <div class="chart-wrap" style="height:160px">
-        <canvas id="ukChart" role="img" aria-label="UK spend percent of net monthly trend" width="1232" height="320" style="display: block; box-sizing: border-box; height: 160px; width: 616px;"></canvas>
+        <canvas id="ukChart" role="img" aria-label="UK spend percent of net monthly trend"></canvas>
       </div>
       <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
         UK is 100% Facebook spend + small TTS since Oct 2025. TTS launch immediately improved economics.
@@ -589,7 +529,7 @@ body {
         <span class="flag green">2026: 3–9% — highly efficient</span>
       </div>
       <div class="chart-wrap" style="height:160px">
-        <canvas id="caChart" role="img" aria-label="Canada spend percent of net monthly trend" width="1232" height="320" style="display: block; box-sizing: border-box; height: 160px; width: 616px;"></canvas>
+        <canvas id="caChart" role="img" aria-label="Canada spend percent of net monthly trend"></canvas>
       </div>
       <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
         Canada is under-invested. No paid social, no TikTok Shop, no Facebook.
@@ -1039,6 +979,5 @@ function showIntl(key, btn) {
 showIntl('rev', document.querySelector('.tab-btn'));
 
 </script>
-
-
-</body></html>
+</body>
+</html>
